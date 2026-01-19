@@ -67,7 +67,7 @@ export default function Home() {
   const startRecording = async () => {
     try {
       const displayStream = await navigator.mediaDevices.getDisplayMedia({
-        video: { mediaSource: 'screen' as any },
+        video: true,
         audio: true,
       });
       
