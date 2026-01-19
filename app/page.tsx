@@ -187,7 +187,7 @@ export default function Home() {
       ]);
       
       const data = await ffmpeg.readFile('output.webm');
-      const trimmedBlob = new Blob([data], { type: 'video/webm' });
+      const trimmedBlob = new Blob([new Uint8Array(data as ArrayBuffer)], { type: 'video/webm' });
       
       setRecordedBlob(trimmedBlob);
       const newURL = URL.createObjectURL(trimmedBlob);
